@@ -1,4 +1,4 @@
-package com.sazon.recetario.model;
+package com.sazon.recetario.models;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "recetas")
+@Table(name = "receta")
 public class Receta {
 
     @Id
@@ -41,19 +41,19 @@ public class Receta {
 
     // RELACIÓN: Muchos Receta -> 1 CategoriaReceta (G2-CRE)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_categoria_recetas", nullable = false)
+    @JoinColumn(name = "id_categoria_receta", nullable = false)
     private CategoriaReceta categoriaReceta;
 
-    // RELACIÓN: 1 Receta -> Muchos PasoReceta 
-    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    // RELACIÓN: 1 Receta -> Muchos PasoReceta (G2-PAS)
+    @OneToMany(mappedBy = "receta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<PasoReceta> pasos = new ArrayList<>();
 
-    // RELACIÓN: 1 Receta -> Muchos IngredienteReceta 
-    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    // RELACIÓN: 1 Receta -> Muchos IngredienteReceta (G2-ING)
+    @OneToMany(mappedBy = "receta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<IngredienteReceta> ingredientes = new ArrayList<>();
 
-    // RELACIÓN: 1 Receta -> Muchos FotoReceta 
-    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    // RELACIÓN: 1 Receta -> Muchos FotoReceta (G2-FOT)
+    @OneToMany(mappedBy = "receta", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<FotoReceta> fotos = new ArrayList<>();
 
     public Receta() {
@@ -152,7 +152,7 @@ public class Receta {
 
     @Override
     public String toString() {
-        return "Recetas [id=" + id + ", titulo=" + titulo + ", descripcion=" + descripcion
+        return "Receta [id=" + id + ", titulo=" + titulo + ", descripcion=" + descripcion
                 + ", tiempoPreparacionMin=" + tiempoPreparacionMin + ", porciones=" + porciones
                 + ", idUsuarioAutor=" + idUsuarioAutor + "]";
     }
