@@ -1,16 +1,23 @@
 package com.sazon.recetario.model;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "receta")
+@Table(name = "recetas")
 public class Receta {
 
     @Id
@@ -29,24 +36,38 @@ public class Receta {
     @Column(name = "porciones", nullable = false)
     private Integer porciones;
 
-    @Column(name = "id_categoria_receta", nullable = false)
-    private UUID idCategoriaReceta;
-
     @Column(name = "id_usuario_autor", nullable = false)
     private UUID idUsuarioAutor;
+
+    // RELACIÓN: Muchos Receta -> 1 CategoriaReceta (G2-CRE)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_categoria_recetas", nullable = false)
+    private CategoriaReceta categoriaReceta;
+
+    // RELACIÓN: 1 Receta -> Muchos PasoReceta 
+    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PasoReceta> pasos = new ArrayList<>();
+
+    // RELACIÓN: 1 Receta -> Muchos IngredienteReceta 
+    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<IngredienteReceta> ingredientes = new ArrayList<>();
+
+    // RELACIÓN: 1 Receta -> Muchos FotoReceta 
+    @OneToMany(mappedBy = "recetas", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<FotoReceta> fotos = new ArrayList<>();
 
     public Receta() {
     }
 
     public Receta(UUID id, String titulo, String descripcion, Integer tiempoPreparacionMin, Integer porciones,
-            UUID idCategoriaReceta, UUID idUsuarioAutor) {
+            UUID idUsuarioAutor, CategoriaReceta categoriaReceta) {
         this.id = id;
         this.titulo = titulo;
         this.descripcion = descripcion;
         this.tiempoPreparacionMin = tiempoPreparacionMin;
         this.porciones = porciones;
-        this.idCategoriaReceta = idCategoriaReceta;
         this.idUsuarioAutor = idUsuarioAutor;
+        this.categoriaReceta = categoriaReceta;
     }
 
     public UUID getId() {
@@ -89,14 +110,6 @@ public class Receta {
         this.porciones = porciones;
     }
 
-    public UUID getIdCategoriaReceta() {
-        return idCategoriaReceta;
-    }
-
-    public void setIdCategoriaReceta(UUID idCategoriaReceta) {
-        this.idCategoriaReceta = idCategoriaReceta;
-    }
-
     public UUID getIdUsuarioAutor() {
         return idUsuarioAutor;
     }
@@ -105,10 +118,42 @@ public class Receta {
         this.idUsuarioAutor = idUsuarioAutor;
     }
 
+    public CategoriaReceta getCategoriaReceta() {
+        return categoriaReceta;
+    }
+
+    public void setCategoriaReceta(CategoriaReceta categoriaReceta) {
+        this.categoriaReceta = categoriaReceta;
+    }
+
+    public List<PasoReceta> getPasos() {
+        return pasos;
+    }
+
+    public void setPasos(List<PasoReceta> pasos) {
+        this.pasos = pasos;
+    }
+
+    public List<IngredienteReceta> getIngredientes() {
+        return ingredientes;
+    }
+
+    public void setIngredientes(List<IngredienteReceta> ingredientes) {
+        this.ingredientes = ingredientes;
+    }
+
+    public List<FotoReceta> getFotos() {
+        return fotos;
+    }
+
+    public void setFotos(List<FotoReceta> fotos) {
+        this.fotos = fotos;
+    }
+
     @Override
     public String toString() {
-        return "Receta [id=" + id + ", titulo=" + titulo + ", descripcion=" + descripcion
+        return "Recetas [id=" + id + ", titulo=" + titulo + ", descripcion=" + descripcion
                 + ", tiempoPreparacionMin=" + tiempoPreparacionMin + ", porciones=" + porciones
-                + ", idCategoriaReceta=" + idCategoriaReceta + ", idUsuarioAutor=" + idUsuarioAutor + "]";
+                + ", idUsuarioAutor=" + idUsuarioAutor + "]";
     }
 }
