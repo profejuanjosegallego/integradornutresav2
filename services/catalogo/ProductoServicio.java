@@ -1,4 +1,4 @@
-package com.sazon.catalogo.services;
+package services.catalogo;
 
 import com.sazon.catalogo.models.Categoria;
 import com.sazon.catalogo.models.Marca;
