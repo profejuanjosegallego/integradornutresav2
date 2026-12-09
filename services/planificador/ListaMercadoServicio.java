@@ -38,6 +38,18 @@ public class ListaMercadoServicio {
                 ));
     }
 
+    public List<ListaMercado> buscarPorPlanSemanal(UUID idPlanSemanal) {
+        return listaMercadoRepositorio.findByPlanSemanalId(idPlanSemanal);
+    }
+
+    public List<ListaMercado> buscarPendientes() {
+        return listaMercadoRepositorio.findByCompletadaFalse();
+    }
+
+    public List<ListaMercado> buscarPorPresupuestoMaximo(Double presupuestoMaximo) {
+        return listaMercadoRepositorio.findByPresupuestoLessThanEqual(presupuestoMaximo);
+    }
+
     public ListaMercado guardar(UUID idPlanSemanal, ListaMercado datos) {
         listaMercadoValidacion.validarNombre(datos.getNombre());
         listaMercadoValidacion.validarPresupuesto(datos.getPresupuesto());
