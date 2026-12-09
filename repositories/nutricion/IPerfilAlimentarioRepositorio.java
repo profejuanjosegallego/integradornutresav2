@@ -24,4 +24,7 @@ public interface IPerfilAlimentarioRepositorio extends JpaRepository<PerfilAlime
     //3. Buscar los perfiles cuyas calorías diarias estén entre un mínimo y un máximo
     List<PerfilAlimentario> findByCaloriasDiariasBetween(Integer minimo, Integer maximo);
 
+    // La usa la validación de negocio (no es una de las 3 consultas de la HU)
+    Boolean existsByIdUsuario(UUID idUsuario);
+
 }
