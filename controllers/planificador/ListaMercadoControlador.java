@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sazon.planificador.models.ListaMercado;
@@ -54,6 +55,23 @@ public class ListaMercadoControlador {
     public ResponseEntity<Void> eliminar(@PathVariable UUID id) {
         listaMercadoServicio.eliminar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/buscar/plan-semanal")
+    public ResponseEntity<List<ListaMercado>> buscarPorPlanSemanal(
+            @RequestParam UUID idPlanSemanal) {
+        return ResponseEntity.ok(listaMercadoServicio.buscarPorPlanSemanal(idPlanSemanal));
+    }
+
+    @GetMapping("/buscar/pendientes")
+    public ResponseEntity<List<ListaMercado>> buscarPendientes() {
+        return ResponseEntity.ok(listaMercadoServicio.buscarPendientes());
+    }
+
+    @GetMapping("/buscar/presupuesto")
+    public ResponseEntity<List<ListaMercado>> buscarPorPresupuestoMaximo(
+            @RequestParam Double presupuestoMaximo) {
+        return ResponseEntity.ok(listaMercadoServicio.buscarPorPresupuestoMaximo(presupuestoMaximo));
     }
 
 }
