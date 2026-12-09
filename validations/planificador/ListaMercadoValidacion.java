@@ -43,7 +43,7 @@ public class ListaMercadoValidacion {
         if (idPlanSemanal == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "El campo 'idPlanSemanal' es obligatorio y no puede ser nulo."
+                    "El campo 'idPlanSemanal' es obligatorio y debe referenciar un PlanSemanal existente."
             );
         }
     }
