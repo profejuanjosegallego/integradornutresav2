@@ -1,6 +1,4 @@
-public class IMarcaRepositorio {
-
-    package com.sazon.catalogo.repositories;
+package com.sazon.catalogo.repositories;
 
 import com.sazon.catalogo.models.Marca;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,5 +16,6 @@ public interface IMarcaRepositorio extends JpaRepository<Marca, UUID> {
     List<Marca> findByPaisOrigen(String paisOrigen);
 
     List<Marca> findByActivaTrueOrderByNombreAsc();
-}
+
+    boolean existsByNombreIgnoreCase(String nombre);
 }
