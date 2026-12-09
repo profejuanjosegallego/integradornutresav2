@@ -1,4 +1,4 @@
-package com.sazon.recetario.services;
+package services.recetario;
 
 import java.util.List;
 import java.util.UUID;
@@ -67,19 +67,22 @@ public class RecetaServicio {
     }
 
     
-   
-    public Receta guardar(UUID idCategoriaReceta, Receta datos) {
-        // 1. Llamar a las 3 validaciones
+   public Receta modificar(UUID id, Receta datos) {
+        // 1. Buscar la receta existente (lanza 404 si no existe)
+        Receta recetaExistente = buscarPorId(id);
+
+        // 2. Validar los atributos que se van a modificar
         recetaValidacion.validarTitulo(datos.getTitulo());
         recetaValidacion.validarTiempoPreparacionMin(datos.getTiempoPreparacionMin());
-        recetaValidacion.validarCategoriaExiste(idCategoriaReceta);
 
         
-        CategoriaReceta categoria = categoriaRecetaRepositorio.findById(idCategoriaReceta).get();
-        datos.setCategoriaReceta(categoria);
+        recetaExistente.setTitulo(datos.getTitulo());
+        recetaExistente.setDescripcion(datos.getDescripcion());
+        recetaExistente.setTiempoPreparacionMin(datos.getTiempoPreparacionMin());
+        recetaExistente.setPorciones(datos.getPorciones());
 
         
-        return recetaRepositorio.save(datos);
+        return recetaRepositorio.save(recetaExistente);
     }
 
     
