@@ -1,106 +1,103 @@
 package com.example.NutreAppBack2.models.comunidad;
 
+package com.sazon.comunidad.models;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "favoritos")
 public class Favorito {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", nullable = false, updatable = false)
-    private Integer id;
+    private UUID id;
 
-    @Column(name = "nota_personal", length = 255)
-    private String notaPersonal;
+    @Column(name = "fecha_agregado", nullable = false)
+    private LocalDateTime fechaAgregado;
 
-    @Column(name = "fecha_creacion")
-    private LocalDate fechaCreacion;
+    @Column(name = "nota", nullable = true, length = 150)
+    private String nota;
 
-    @Column(name = "permiso_edicion", length = 50)
-    private String permisoEdicion;
+    @Column(name = "id_receta", nullable = false)
+    private UUID idReceta;
 
-    @Column(name = "orden_posicion")
-    private Integer ordenPosicion;
+    @Column(name = "id_usuario", nullable = false)
+    private UUID idUsuario;
 
-    @Column(name = "id_usuario")
-    private Integer idUsuario;
+    @ManyToOne
+    @JoinColumn(name = "id_coleccion", nullable = true)
+    @JsonBackReference(value = "coleccion-favorito")
+    private Colección colección;
 
-    @Column(name = "id_receta")
-    private Integer idReceta;
-
-    public Favorito() {
+        public Favorito() {
     }
 
-    public Favorito(String notaPersonal, LocalDate fechaCreacion, String permisoEdicion,
-                    Integer ordenPosicion, Integer idUsuario, Integer idReceta) {
-        this.notaPersonal = notaPersonal;
-        this.fechaCreacion = fechaCreacion;
-        this.permisoEdicion = permisoEdicion;
-        this.ordenPosicion = ordenPosicion;
-        this.idUsuario = idUsuario;
+    public Favorito(LocalDateTime fechaAgregado, String nota,
+                    UUID idReceta, UUID idUsuario) {
+        this.fechaAgregado = fechaAgregado;
+        this.nota = nota;
         this.idReceta = idReceta;
+        this.idUsuario = idUsuario;
     }
 
-    public Integer getId() {
+    public UUID getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
-    public String getNotaPersonal() {
-        return notaPersonal;
+    public LocalDateTime getFechaAgregado() {
+        return fechaAgregado;
     }
 
-    public void setNotaPersonal(String notaPersonal) {
-        this.notaPersonal = notaPersonal;
+    public void setFechaAgregado(LocalDateTime fechaAgregado) {
+        this.fechaAgregado = fechaAgregado;
     }
 
-    public LocalDate getFechaCreacion() {
-        return fechaCreacion;
+    public String getNota() {
+        return nota;
     }
 
-    public void setFechaCreacion(LocalDate fechaCreacion) {
-        this.fechaCreacion = fechaCreacion;
+    public void setNota(String nota) {
+        this.nota = nota;
     }
 
-    public String getPermisoEdicion() {
-        return permisoEdicion;
-    }
-
-    public void setPermisoEdicion(String permisoEdicion) {
-        this.permisoEdicion = permisoEdicion;
-    }
-
-    public Integer getOrdenPosicion() {
-        return ordenPosicion;
-    }
-
-    public void setOrdenPosicion(Integer ordenPosicion) {
-        this.ordenPosicion = ordenPosicion;
-    }
-
-    public Integer getIdUsuario() {
-        return idUsuario;
-    }
-
-    public void setIdUsuario(Integer idUsuario) {
-        this.idUsuario = idUsuario;
-    }
-
-    public Integer getIdReceta() {
+    public UUID getIdReceta() {
         return idReceta;
     }
 
-    public void setIdReceta(Integer idReceta) {
+    public void setIdReceta(UUID idReceta) {
         this.idReceta = idReceta;
+    }
+
+    public UUID getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(UUID idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public Colección getColección() {
+        return colección;
+    }
+
+    public void setColección(Colección colección) {
+        this.colección = colección;
     }
 }
